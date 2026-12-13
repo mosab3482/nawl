@@ -4,7 +4,9 @@
   "description": "REST API for tasks with JWT auth, email verification and OTP password reset",
   "main": "app.js",
   "scripts": {
-    "start": "node --watch app.js"
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": [],
   "author": "Mosab Mohammed Alawad",
