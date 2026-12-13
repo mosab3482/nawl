@@ -10,6 +10,8 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+
+[![CI](https://github.com/mosab3482/tasky-api/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/mosab3482/tasky-api/actions/workflows/ci.yml)
 </div>
 
 ## Overview
@@ -126,6 +128,15 @@ Base path: `/api/v1`
 ├── Dockerfile
 └── compose.yml
 ```
+
+## Tests
+
+```bash
+npm install
+npm test
+```
+
+Unit tests cover request validation (registration, password strength, OTP) and the validation middleware. CI runs them on Node 20 and 22.
 
 ## Roadmap
 
