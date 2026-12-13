@@ -1,7 +1,7 @@
 const User = require("../models/userModel");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const verifyMail = require("../emailVerify/verifyMall");
+const verifyMail = require("../emailVerify/verifyMail");
 const sendOtpMail = require("../emailVerify/sendOtpMail");
 const Session = require("../models/sessionModel");
 

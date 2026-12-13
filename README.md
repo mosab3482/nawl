@@ -1,158 +1,142 @@
-# To-Do List Application
+<div align="center">
 
-This is a simple yet robust To-Do List application built with Node.js, Express, and MongoDB. It provides a RESTful API for managing tasks and user authentication.
+# ✅ Tasky API
+
+**A secure REST API for personal task management — JWT auth, email verification, OTP password reset and session control.**
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+</div>
+
+## Overview
+
+Tasky is a backend service that lets users register, verify their email, and manage their own tasks. It focuses on getting the **authentication lifecycle** right: short-lived access tokens, refresh tokens, server-side sessions that can be revoked, rate limiting on sensitive routes, and a password-reset flow based on one-time codes sent by email.
 
 ## Features
 
-- User authentication (registration, login, email verification).
-- Create, read, update, and delete tasks.
-- Associate tasks with specific users.
-- Secure password hashing.
-- JWT-based authentication for API access.
+- **Registration with email verification** — signed token link rendered from a Handlebars template
+- **Login / logout / refresh token** — access + refresh JWTs backed by a session collection (revocable)
+- **Forgot-password flow** — OTP by email → OTP verification → password change
+- **Task CRUD** scoped to the authenticated user
+- **Schema validation** with Zod on every user-facing payload
+- **Rate limiting** — stricter limits on `register` and `login`, general limit on the API
+- **Password hashing** with bcrypt, **CORS allow-list** via environment config
+- **Dockerized** with Docker Compose (API + MongoDB)
 
-## Technologies Used
+## Architecture
 
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB (with Mongoose ODM)
-- **Authentication:** JSON Web Tokens (JWT), Bcrypt.js
-- **Email Verification:** Nodemailer, Handlebars (for email templates)
-- **Development Tools:** Docker, Docker Compose
+```mermaid
+flowchart LR
+    C[Client] -->|HTTPS| A[Express API]
+    A --> RL[Rate limiters]
+    RL --> V[Zod validation]
+    V --> AU[JWT auth + session check]
+    AU --> CT[Controllers]
+    CT --> M[(MongoDB<br/>users · tasks · sessions)]
+    CT --> N[Nodemailer<br/>verification & OTP emails]
+```
 
-## Setup Instructions
+## Tech Stack
 
-### Prerequisites
+| Layer | Tools |
+|---|---|
+| Runtime / framework | Node.js, Express 4 |
+| Database | MongoDB, Mongoose |
+| Auth & security | JWT, bcryptjs, express-rate-limit, CORS |
+| Validation | Zod |
+| Email | Nodemailer, Handlebars |
+| Infra | Docker, Docker Compose |
 
-- Docker and Docker Compose installed
-- Node.js (if running without Docker)
-- MongoDB (if running without Docker)
+## Getting Started
 
-### Running with Docker Compose (Recommended)
+### Docker (recommended)
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository_url>
-   cd to-do-list
-   ```
+```bash
+git clone https://github.com/mosab3482/tasky-api.git
+cd tasky-api
+cp .env.example .env      # then fill in the secrets
+docker compose -f compose.yml up --build
+```
 
-2. **Create a `.env` file:**
-   Create a `.env` file in the root directory with the following variables. Replace placeholders with your actual values.
-   ```
-   APP_PORT=3000
-   MONGO_HOST=mongodb
-   MONGO_PORT=27017
-   MONGO_INITDB_DATABASE=mydb
-   SECRET_KEY=your_jwt_secret_key_here
-   MAIL_USER=your_email@example.com
-   MAIL_PASS=your_email_password
-   ```
-   **Note:** 
-   - `SECRET_KEY` is used for JWT token signing and verification.
-   - `MAIL_USER` and `MAIL_PASS` are for Nodemailer to send verification emails. You might need to set up an app password if using services like Gmail.
-   - `MONGO_INITDB_DATABASE` specifies the MongoDB database name for the application.
+The API is served at `http://localhost:3000`.
 
-3. **Start the application with Docker Compose:**
-   ```bash
-   docker compose up
-   ```
-   This command will:
-   - Build the Docker image for the Node.js application
-   - Start the MongoDB container
-   - Start the Node.js application container
-   - Connect both containers on a shared network
+### Without Docker
 
-4. **Access the application:**
-   The API will be running on `http://localhost:3000`.
+```bash
+npm install
+cp .env.example .env      # set MONGO_HOST=localhost
+npm start
+```
 
-5. **Stop the application:**
-   ```bash
-   docker compose down
-   ```
-   This stops and removes the containers. Use `docker compose down -v` to also remove the MongoDB volume.
+### Environment variables
 
-### Running Locally (without Docker)
+| Variable | Description |
+|---|---|
+| `APP_PORT` | Port the API listens on |
+| `BASE_URL` | Public base URL (used in verification links) |
+| `ALLOWED_ORIGINS` | Comma-separated CORS allow-list |
+| `MONGO_HOST` / `MONGO_PORT` / `MONGO_INITDB_DATABASE` | MongoDB connection |
+| `ACCESS_SECRET` / `REFRESH_SECRET` | JWT signing secrets |
+| `REGISTER_SECRET` / `PASSWORD_RESET_SECRET` | Secrets for verification / reset tokens |
+| `MAIL_USER` / `MAIL_PASS` | SMTP credentials for outgoing email |
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository_url>
-   cd to-do-list
-   ```
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-3. **Create a `.env` file:**
-   Create a `.env` file in the root directory with the same variables as above:
-   ```
-   APP_PORT=3000
-   MONGO_HOST=localhost
-   MONGO_PORT=27017
-   MONGO_INITDB_DATABASE=mydb
-   SECRET_KEY=your_jwt_secret_key_here
-   MAIL_USER=your_email@example.com
-   MAIL_PASS=your_email_password
-   ```
+## API Reference
 
-4. **Start the MongoDB server:**
-   Ensure your local MongoDB instance is running.
+Base path: `/api/v1`
 
-5. **Start the application:**
-   ```bash
-   npm start
-   ```
-   The API will be running on `http://localhost:3000`.
+### Users
 
-## API Routes
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/user/register` | Create an account (sends verification email) |
+| POST | `/user/verify/:token` | Verify email address |
+| POST | `/user/login` | Log in, receive access + refresh tokens |
+| POST | `/user/logout` | Revoke the current session *(auth)* |
+| POST | `/user/refresh-token` | Issue a new access token |
+| POST | `/user/forgot-password` | Email a one-time code |
+| POST | `/user/verify-otp/:email` | Validate the one-time code |
+| POST | `/user/change-password/:email` | Set a new password after OTP |
 
-### User Authentication
+### Tasks *(Bearer token required)*
 
-- **POST /api/register**
-  - Registers a new user.
-  - Body: `{ "username": "...", "email": "...", "password": "..." }`
-- **POST /api/login**
-  - Logs in a user and returns a JWT token.
-  - Body: `{ "email": "...", "password": "..." }`
-- **GET /api/verify-email/:token**
-  - Verifies user's email using a token sent to their email.
-
-### Tasks
-
-All task routes require a valid JWT token in the `Authorization` header (e.g., `Bearer YOUR_JWT_TOKEN`).
-
-- **GET /api/tasks**
-  - Get all tasks for the authenticated user.
-- **GET /api/tasks/:id**
-  - Get a single task by ID.
-- **POST /api/tasks**
-  - Create a new task.
-  - Body: `{ "title": "...", "description": "...", "completed": false }`
-- **PUT /api/tasks/:id**
-  - Update an existing task.
-  - Body: `{ "title": "...", "description": "...", "completed": true }` (fields are optional)
-- **DELETE /api/tasks/:id**
-  - Delete a task.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/tasks` | List my tasks |
+| POST | `/tasks` | Create a task |
+| GET | `/tasks/:id` | Get one task |
+| PATCH | `/tasks/:id` | Update a task |
+| DELETE | `/tasks/:id` | Delete a task |
 
 ## Project Structure
 
 ```
 .
-├── .dockerignore
-├── app.js                   # Main application file
-├── compose.yml              # Docker Compose configuration
-├── Dockerfile               # Dockerfile for the Node.js app
-├── package.json             # Project dependencies and scripts
-├── README.md                # This file
-├── controllers/
-│   └── userControllers.js   # User-related business logic
-├── db/
-│   └── connect.js           # Database connection
-├── emailVerify/
-│   ├── template.hbs         # Email verification template
-│   └── verifyMall.js        # Email verification utility
-├── models/
-│   └── userModel.js         # User schema
-│   └── taskModel.js         # Task schema (needs to be created if not exists)
-└── routes/
-    ├── tasks.js             # Task-related API routes
-    └── userRout.js          # User authentication API routes
+├── app.js                 # App bootstrap, CORS, rate limiting, routing
+├── controllers/           # Users + tasks business logic
+├── middleware/            # isAuthenticated, checkSession, validateResetPassword
+├── models/                # User, Task, Session schemas
+├── routes/                # tasks.js, userRoutes.js
+├── validators/            # Zod schemas
+├── emailVerify/           # Mail sending + Handlebars template
+├── db/connect.js
+├── Dockerfile
+└── compose.yml
 ```
-**Note**: If `taskModel.js` doesn't exist, it should be created for task management.
+
+## Roadmap
+
+- [ ] OpenAPI / Swagger documentation
+- [ ] Automated tests (Jest + Supertest) and CI
+- [ ] Task filtering, pagination and due dates
+
+## Credits
+
+Built by [Mosab Mohammed Alawad](https://github.com/mosab3482) with contributions from [@Zaa3ter](https://github.com/Zaa3ter).
+
+## License
+
+[MIT](LICENSE)

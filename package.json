@@ -1,14 +1,14 @@
 {
-  "name": "jobs",
+  "name": "tasky-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "REST API for tasks with JWT auth, email verification and OTP password reset",
   "main": "app.js",
   "scripts": {
     "start": "node --watch app.js"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Mosab Mohammed Alawad",
+  "license": "MIT",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",

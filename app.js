@@ -4,8 +4,8 @@ const express = require("express");
 const app = express();
 const tasks = require("./routes/tasks");
 const cors = require("cors");
-const userRout = require("./routes/userRout");
-const rateLimt = require("express-rate-limit");
+const userRoutes = require("./routes/userRoutes");
+const rateLimit = require("express-rate-limit");
 
 const allowedOrigins = (
   process.env.ALLOWED_ORIGINS || "http://localhost:3000"
@@ -19,7 +19,7 @@ app.use(
   }),
 );
 
-const loginLimiter = rateLimt({
+const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
   message: "Too many login attempts, please try again later",
@@ -27,23 +27,23 @@ const loginLimiter = rateLimt({
   legacyHeaders: false,
 });
 
-const registerLimiter = rateLimt({
+const registerLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   max: 5,
   message: "Too many accounts created from this IP, please try again later",
 });
-const apiLimter = rateLimt({
+const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
 });
 
 app.use(express.json({ limit: "3mb" }));
 
-app.use("/api/v1/tasks", apiLimter, tasks);
+app.use("/api/v1/tasks", apiLimiter, tasks);
 
-app.use("api/v1/user/register", registerLimiter);
-app.use("api/v1/user/login", loginLimiter);
-app.use("api/v1/user", userRout);
+app.use("/api/v1/user/register", registerLimiter);
+app.use("/api/v1/user/login", loginLimiter);
+app.use("/api/v1/user", userRoutes);
 
 app.use("*", (req, res) => {
   res.status(404).json({
