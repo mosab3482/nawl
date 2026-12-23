@@ -1,28 +1,67 @@
 {
-  "name": "tasky-api",
-  "version": "1.0.0",
-  "description": "REST API for tasks with JWT auth, email verification and OTP password reset",
-  "main": "app.js",
-  "scripts": {
-    "start": "node app.js",
-    "dev": "node --watch app.js",
-    "test": "node --test test/*.test.js"
+  "name": "nawl",
+  "version": "2.0.0",
+  "private": true,
+  "description": "An offline-first task manager in Arabic and English. Finished tasks are woven into a cloth, and every device weaves the same one.",
+  "homepage": "https://github.com/mosab3482/nawl#readme",
+  "bugs": {
+    "url": "https://github.com/mosab3482/nawl/issues"
   },
-  "keywords": [],
-  "author": "Mosab Mohammed Alawad",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosab3482/nawl.git"
+  },
   "license": "MIT",
+  "author": "Mosab Mohammed Alawad",
+  "contributors": [
+    "Zaater (https://github.com/Zaa3ter)"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/src/main.ts",
+    "dev": "node --env-file-if-exists=.env --watch server/src/main.ts",
+    "dev:web": "vite web",
+    "build": "vite build web",
+    "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json && tsc -p e2e/tsconfig.json",
+    "services:up": "docker compose -f compose.test.yaml up -d --wait",
+    "services:down": "docker compose -f compose.test.yaml down -v",
+    "test:unit": "node --test \"shared/**/*.test.ts\" \"web/src/**/*.test.ts\"",
+    "test:api": "node --test --test-concurrency=4 \"server/test/**/*.test.ts\"",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "test": "npm run test:unit && npm run test:api"
+  },
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "express-rate-limit": "^8.2.1",
-    "handlebars": "^4.7.8",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.1.5",
-    "nodemailer": "^8.0.1",
-    "passport": "^0.7.0",
-    "passport-google-oauth20": "^2.0.0",
-    "zod": "^4.3.6"
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1",
+    "mongodb": "^8.0.0",
+    "nodemailer": "^11.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@playwright/test": "^1.66.1",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fast-check": "^5.0.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "wouter": "^3.13.0"
   }
 }
