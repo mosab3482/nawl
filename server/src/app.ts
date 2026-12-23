@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import compression from "compression";
 import express, { type ErrorRequestHandler, type Express, type Request, type Response } from "express";
@@ -93,11 +93,13 @@ export function createApp(services: Services): Express {
   app.use("/api/v1", api);
 
   if (existsSync(WEB)) {
+    // Sites that preview a link only load a picture with a complete address.
+    const page = readFileSync(`${WEB}/index.html`, "utf8").replace('content="/social.png"', () => `content="${new URL("/social.png", config.PUBLIC_URL).href}"`);
     app.use("/assets", express.static(`${WEB}/assets`, { immutable: true, maxAge: "1y", fallthrough: false }));
     app.use(express.static(WEB, { index: false, setHeaders: (response) => void response.setHeader("Cache-Control", "no-cache") }));
     app.get("/{*path}", (request, response, next) => {
       if (!request.accepts("html") || /\.\w+$/.test(request.path)) return next();
-      response.set("Cache-Control", "no-cache").sendFile("index.html", { root: WEB });
+      response.set("Cache-Control", "no-cache").type("html").send(page);
     });
   }
   app.use(() => {
