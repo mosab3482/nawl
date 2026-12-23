@@ -57,6 +57,13 @@ test("the documentation lists every endpoint", async ({ device, server }) => {
   await expect(device.page.locator("article")).toHaveCount(endpoints);
 });
 
+test("a shared link shows a picture, whose address is complete", async ({ server }) => {
+  const page = await (await fetch(`${server.url}/app`, { headers: { accept: "text/html" } })).text();
+  const image = /<meta property="og:image" content="([^"]*)"/.exec(page)?.[1];
+  expect(image).toBe(`${server.url}/social.png`);
+  expect((await fetch(image!)).headers.get("content-type")).toBe("image/png");
+});
+
 test("nothing moves for people who asked for less motion", async ({ device }) => {
   const { page } = device;
   await page.emulateMedia({ reducedMotion: "reduce" });

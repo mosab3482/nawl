@@ -8,7 +8,7 @@ A task manager that weaves what you finish.
 
 [![CI](https://github.com/mosab3482/nawl/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/mosab3482/nawl/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-a8152d)](LICENSE)
 
-[Try it](#try-it) · [Decisions](#decisions-and-what-they-cost) · [Code worth reading](#code-worth-reading) · [Authors](#authors) · [اقرأ بالعربية](README.ar.md)
+**[Open Nawl](https://nawl.onrender.com)** · [Run it](#try-it) · [Decisions](#decisions-and-what-they-cost) · [Code worth reading](#code-worth-reading) · [Authors](#authors) · [اقرأ بالعربية](README.ar.md)
 
 </div>
 
@@ -17,6 +17,9 @@ A task manager that weaves what you finish.
 Open the page and add a task. There is no account to create, and it keeps working on a plane. Each
 task you finish becomes a band of cloth, in the pattern of its project. When you want your tasks on a
 second device, add an email, and both devices weave the same cloth.
+
+The [live copy](https://nawl.onrender.com) runs on a free plan and needs up to a minute to wake after a
+quiet spell.
 
 *Nawl* is Arabic for a loom. The whole interface works in Arabic and English, in light and dark, with
 the mouse, the keyboard or a thumb.
@@ -189,7 +192,7 @@ e2e/      browser tests
 | `APP_SECRET` | Signs access tokens and codes: `openssl rand -hex 32` |
 | `MONGO_URL` | Where accounts are kept |
 | `PUBLIC_URL` | With `https`, the sign-in cookie is only sent over a secure connection. Render fills it in by itself |
-| `SMTP_URL`, `MAIL_FROM` | Without them Nawl works, but nobody can create an account |
+| `SMTP_URL`, `MAIL_FROM` | Without them Nawl works, but nobody can create an account. Render's free plan blocks ports 465 and 587, so use a mail service that also listens on another one, such as 2525 |
 | `TRUST_PROXY` | How many proxies stand in front, so that limits count visitors and not the proxy |
 
 With `compose.yaml`, also set `MAIL_INBOX_URL=` to nothing, so that the app stops pointing to the test inbox.
