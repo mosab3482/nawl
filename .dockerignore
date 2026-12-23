@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+node_modules
+web/dist
+docs
+e2e
+server/test
+**/*.test.ts
+*.md
+*.log
+compose*.yaml
+.impeccable
+.taste-skill

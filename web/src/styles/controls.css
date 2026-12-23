@@ -1,0 +1,430 @@
+@layer controls {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.5rem;
+    padding: 0.375rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--on-ink);
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+
+    &:hover {
+      background: color-mix(in oklab, var(--ink) 84%, var(--ground));
+    }
+
+    &:active {
+      translate: 0 1px;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+      translate: none;
+    }
+
+    &.is-quiet {
+      border-color: var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+
+      &:hover:not(:disabled) {
+        background: var(--hover);
+      }
+    }
+
+    &.is-plain {
+      padding-inline: 0.625rem;
+      background: transparent;
+      color: var(--ink);
+
+      &:hover:not(:disabled) {
+        background: var(--hover);
+      }
+    }
+
+    &.is-danger {
+      background: var(--madder);
+      color: #fff;
+
+      &:hover:not(:disabled) {
+        background: color-mix(in oklab, var(--madder) 86%, black);
+      }
+    }
+
+    &.is-danger.is-quiet {
+      border-color: currentcolor;
+      background: transparent;
+      color: var(--late);
+
+      &:hover:not(:disabled) {
+        background: color-mix(in oklab, var(--late) 10%, transparent);
+      }
+    }
+
+    &.is-small {
+      min-block-size: 2rem;
+      padding: 0.125rem 0.75rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  .icon-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: var(--radius);
+    color: var(--ink-2);
+    transition: background 0.15s, color 0.15s;
+
+    &:hover,
+    &[aria-expanded="true"] {
+      background: var(--hover);
+      color: var(--ink);
+    }
+  }
+
+  .text-button {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .input {
+    inline-size: 100%;
+    min-block-size: 2.5rem;
+    padding: 0.4375rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    caret-color: var(--accent);
+
+    &::placeholder {
+      color: var(--ink-3);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      border-color: var(--accent);
+      outline-offset: -1px;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--late);
+    }
+
+    &.is-small {
+      min-block-size: 2rem;
+      padding-block: 0.1875rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  select.input {
+    appearance: none;
+    padding-inline-end: 2.25rem;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a7e9b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.625rem center;
+    text-overflow: ellipsis;
+    cursor: pointer;
+
+    [dir="rtl"] & {
+      background-position: left 0.625rem center;
+    }
+
+    & option {
+      background: var(--surface);
+      color: var(--ink);
+    }
+  }
+
+  textarea.input {
+    display: block;
+    resize: vertical;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.375rem;
+
+    & > label,
+    & > .field-label {
+      font-weight: 500;
+    }
+
+    /* A legend does not take part in the grid, so it brings its own space. */
+    & > legend {
+      padding: 0;
+      margin-block-end: 0.5rem;
+    }
+  }
+
+  .hint {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+
+  .problem {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--late);
+    font-size: 0.9375rem;
+
+    & svg {
+      margin-block-start: 0.1875rem;
+    }
+  }
+
+  /* One choice out of a few. Radio buttons underneath, so the arrow keys work. */
+  .segments {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+
+    & label {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-block-size: 2.25rem;
+      padding: 0.1875rem 0.75rem;
+      border-radius: 2px;
+      color: var(--ink-2);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+
+      &:hover {
+        color: var(--ink);
+      }
+
+      &:has(:checked) {
+        background: var(--ink);
+        color: var(--on-ink);
+      }
+
+      &:has(:focus-visible) {
+        z-index: 1;
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    }
+
+    & input {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  .dialog {
+    inline-size: min(32rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 16px 48px var(--shadow);
+
+    &::backdrop {
+      background: rgb(27 19 38 / 45%);
+    }
+
+    &[open] {
+      animation: rise 0.2s var(--ease);
+    }
+
+    & > div {
+      display: grid;
+      gap: 1.25rem;
+      padding: 1.5rem;
+    }
+
+    & h2 {
+      font-size: 1.25rem;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+
+  .menu {
+    position: fixed;
+    inset: auto;
+    min-inline-size: 12rem;
+    max-inline-size: calc(100vw - 1rem);
+    max-block-size: min(24rem, calc(100dvh - 1rem));
+    margin: 0;
+    padding: 0.25rem;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 28px var(--shadow);
+
+    & [role^="menuitem"] {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      inline-size: 100%;
+      min-block-size: 2.25rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 2px;
+      font-size: 0.9375rem;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--hover);
+        outline: none;
+      }
+
+      &.is-danger {
+        color: var(--late);
+      }
+
+      & svg {
+        color: var(--ink-2);
+      }
+
+      &.is-danger svg {
+        color: inherit;
+      }
+    }
+
+    & hr {
+      margin: 0.25rem 0;
+      border: 0;
+      border-block-start: 1px solid var(--line);
+    }
+  }
+
+  .popover {
+    position: fixed;
+    inset: auto;
+    inline-size: min(19rem, calc(100vw - 1rem));
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 28px var(--shadow);
+  }
+
+  .toast {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    inline-size: fit-content;
+    max-inline-size: calc(100vw - 2rem);
+    margin-inline: auto;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--on-ink);
+    box-shadow: 0 8px 28px var(--shadow);
+    animation: rise 0.2s var(--ease);
+
+    [dir="rtl"] & {
+      padding: 0.25rem 1rem 0.25rem 0.25rem;
+    }
+
+    & p {
+      padding-block: 0.375rem;
+      margin-inline-end: 0.5rem;
+    }
+
+    & button {
+      display: grid;
+      place-items: center;
+      min-block-size: 2.25rem;
+      min-inline-size: 2.25rem;
+      padding-inline: 0.625rem;
+      border-radius: 2px;
+      font-weight: 500;
+      white-space: nowrap;
+
+      &:hover {
+        background: color-mix(in oklab, var(--on-ink) 16%, transparent);
+      }
+
+      &:focus-visible {
+        outline-color: var(--on-ink);
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  .kbd {
+    display: inline-block;
+    padding: 0.0625rem 0.375rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    color: var(--ink-2);
+    font: 0.75rem/1.5 var(--text);
+    white-space: nowrap;
+    direction: ltr;
+  }
+
+  @media (pointer: coarse) {
+    .icon-button {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+
+    .button,
+    .input,
+    .menu [role^="menuitem"],
+    .segments label {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
+
+@layer controls {
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 2.25rem;
+
+    & .icon-button {
+      margin-inline-end: -0.5rem;
+    }
+  }
+}

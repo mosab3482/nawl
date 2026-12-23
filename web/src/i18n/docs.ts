@@ -1,0 +1,81 @@
+import type { Lang } from "../prefs.tsx";
+
+const en = {
+  title: "The API",
+  intro: "The app talks to the server through this API, so your own scripts can do the same.",
+  file: "Open the OpenAPI document",
+  index: "On this page",
+  start: {
+    title: "Your first request",
+    steps: ["Create an account, then make an API key in Settings. It is shown once.", "Send it in the Authorization header. A key can read, or read and write, and works for tasks and projects.", "Write a task as one line, or send its fields."],
+    settings: "Open Settings",
+  },
+  errors: {
+    title: "When something is wrong",
+    text: "Problems follow RFC 9457. The title is for people and may change. The code is for your program and stays the same.",
+    common: [
+      ["401", "sign_in_required, invalid_token", "The key or the token is missing, wrong or expired."],
+      ["403", "read_only_key, key_not_allowed", "The key is not allowed to do this."],
+      ["404", "not_found", "There is no such thing in your account."],
+      ["422", "invalid_input", "The errors list names each field."],
+      ["429", "too_many_requests", "Wait for the time in the Retry-After header."],
+    ] as [string, string, string][],
+  },
+  groups: { Tasks: "Tasks", Projects: "Projects", Sync: "Sync", "Sign-in": "Sign-in", Account: "Account", Service: "Service" } as Record<string, string>,
+  access: { data: "API key or access token", account: "Access token", public: "Open to everyone" },
+  path: "In the path",
+  query: "In the query",
+  body: "Body",
+  either: "Send one of these two",
+  answer: "Answer",
+  required: "required",
+  empty: "The answer has no body.",
+  problems: "Can answer with",
+  request: "Request",
+  loading: "Loading the documentation",
+  failed: "The documentation could not be loaded.",
+  retry: "Try again",
+  home: "Home",
+  app: "Open Nawl",
+};
+
+const ar: typeof en = {
+  title: "الـ API",
+  intro: "يتحدث التطبيق مع الخادم عبر هذا الـ API، وتستطيع برامجك أن تفعل الشيء نفسه. وصف كل نقطة بالإنجليزية لأنه يأتي من الكود.",
+  file: "افتح مستند OpenAPI",
+  index: "في هذه الصفحة",
+  start: {
+    title: "طلبك الأول",
+    steps: ["أنشئ حسابًا، ثم أنشئ مفتاح API من الإعدادات. يظهر المفتاح مرة واحدة.", "أرسله في ترويسة Authorization. للمفتاح أن يقرأ فقط، أو أن يقرأ ويكتب، ويعمل مع المهام والمشاريع.", "اكتب المهمة في سطر واحد، أو أرسل حقولها."],
+    settings: "افتح الإعدادات",
+  },
+  errors: {
+    title: "حين يحدث خطأ",
+    text: "تتبع الأخطاء معيار RFC 9457. العنوان مكتوب للناس وقد يتغيّر، أما الرمز فلبرنامجك ويبقى كما هو.",
+    common: [
+      ["401", "sign_in_required, invalid_token", "المفتاح أو الرمز غير موجود أو خاطئ أو منتهٍ."],
+      ["403", "read_only_key, key_not_allowed", "هذا المفتاح لا يسمح بذلك."],
+      ["404", "not_found", "لا يوجد هذا العنصر في حسابك."],
+      ["422", "invalid_input", "تسمّي قائمة errors كل حقل فيه خطأ."],
+      ["429", "too_many_requests", "انتظر المدة المذكورة في ترويسة Retry-After."],
+    ],
+  },
+  groups: { Tasks: "المهام", Projects: "المشاريع", Sync: "المزامنة", "Sign-in": "الدخول", Account: "الحساب", Service: "الخدمة" },
+  access: { data: "مفتاح API أو رمز دخول", account: "رمز دخول", public: "متاح للجميع" },
+  path: "في المسار",
+  query: "في الاستعلام",
+  body: "المحتوى",
+  either: "أرسل واحدًا من هذين",
+  answer: "الرد",
+  required: "مطلوب",
+  empty: "الرد بلا محتوى.",
+  problems: "قد يرد بـ",
+  request: "الطلب",
+  loading: "يجري تحميل التوثيق",
+  failed: "تعذّر تحميل التوثيق.",
+  retry: "حاول ثانية",
+  home: "الرئيسية",
+  app: "افتح نَوْل",
+};
+
+export const docs: Record<Lang, typeof en> = { en, ar };

@@ -1,0 +1,22 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# MongoDB is not part of Render. Create a free cluster at MongoDB Atlas and paste its address when asked.
+services:
+  - type: web
+    name: nawl
+    runtime: docker
+    plan: free
+    # Render cannot move a service later. Put the MongoDB cluster in the same city.
+    region: frankfurt
+    healthCheckPath: /health/ready
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      # Leave empty to run without accounts. Tasks then stay in each browser.
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: APP_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"

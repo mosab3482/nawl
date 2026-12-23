@@ -1,4 +1,8 @@
 node_modules/
+web/dist/
 .env
-.gitignore
-public/
+.impeccable/
+.taste-skill/
+e2e/results/
+e2e/report/
+*.log

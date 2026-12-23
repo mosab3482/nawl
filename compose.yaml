@@ -1,0 +1,45 @@
+# Everything Nawl needs, for one machine: docker compose up --build
+name: nawl
+services:
+  app:
+    build: .
+    ports: ["${PORT:-4100}:4100"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017/nawl
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:${PORT:-4100}}
+      # Mail goes to the test inbox below until you name a real mail server.
+      SMTP_URL: ${SMTP_URL:-smtp://mail:1025}
+      MAIL_FROM: ${MAIL_FROM:-Nawl <nawl@localhost>}
+      MAIL_INBOX_URL: ${MAIL_INBOX_URL-http://localhost:8025}
+      # Set these in .env when you put Nawl on the internet. See README.md.
+      NODE_ENV: ${NODE_ENV:-development}
+      APP_SECRET: ${APP_SECRET:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    depends_on:
+      mongo: { condition: service_healthy }
+      mail: { condition: service_started }
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # The database is not published: only the app can reach it.
+  mongo:
+    image: mongo:7
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  # Catches every message instead of sending it. Read them at http://localhost:8025, from this machine only.
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
