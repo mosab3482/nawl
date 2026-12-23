@@ -188,7 +188,7 @@ e2e/      browser tests
 | `NODE_ENV=production` | Codes are never written to the log |
 | `APP_SECRET` | Signs access tokens and codes: `openssl rand -hex 32` |
 | `MONGO_URL` | Where accounts are kept |
-| `PUBLIC_URL` | With `https`, the sign-in cookie is only sent over a secure connection |
+| `PUBLIC_URL` | With `https`, the sign-in cookie is only sent over a secure connection. Render fills it in by itself |
 | `SMTP_URL`, `MAIL_FROM` | Without them Nawl works, but nobody can create an account |
 | `TRUST_PROXY` | How many proxies stand in front, so that limits count visitors and not the proxy |
 

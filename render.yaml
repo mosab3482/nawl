@@ -11,9 +11,6 @@ services:
     envVars:
       - key: MONGO_URL
         sync: false
-      # The address Render gives you, like https://nawl.onrender.com
-      - key: PUBLIC_URL
-        sync: false
       # Leave empty to run without accounts. Tasks then stay in each browser.
       - key: SMTP_URL
         sync: false

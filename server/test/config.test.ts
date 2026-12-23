@@ -22,6 +22,13 @@ describe("the configuration", () => {
     assert.equal(readConfig({ NODE_ENV: "production", APP_SECRET: SECRET }).APP_SECRET, SECRET);
   });
 
+  test("on Render the address is known without being typed, and a custom one wins", () => {
+    const RENDER_EXTERNAL_URL = "https://nawl.onrender.com";
+    assert.equal(readConfig({ RENDER_EXTERNAL_URL }).PUBLIC_URL, RENDER_EXTERNAL_URL);
+    assert.equal(readConfig({ RENDER_EXTERNAL_URL, PUBLIC_URL: "" }).PUBLIC_URL, RENDER_EXTERNAL_URL);
+    assert.equal(readConfig({ RENDER_EXTERNAL_URL, PUBLIC_URL: "https://nawl.example" }).PUBLIC_URL, "https://nawl.example");
+  });
+
   test("names every wrong value at once", () => {
     assert.throws(() => readConfig({ PORT: "many", PUBLIC_URL: "nawl", APP_SECRET: "short" }), (error: Error) => ["PORT", "PUBLIC_URL", "APP_SECRET"].every((name) => error.message.includes(name)));
   });
