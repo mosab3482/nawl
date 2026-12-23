@@ -1,0 +1,14 @@
+{
+  "name": "Nawl · نَوْل",
+  "short_name": "Nawl",
+  "description": "Tasks that work offline, woven into cloth as you finish them.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#a8152d",
+  "theme_color": "#a8152d",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

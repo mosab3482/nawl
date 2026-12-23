@@ -1,0 +1,215 @@
+@layer reset, base, controls, app, page;
+
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  fieldset {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  canvas,
+  svg {
+    display: block;
+    flex: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer base {
+  /* Vertical threads, for the part of the loom that is still bare. Declared again wherever they take another colour. */
+  :root,
+  .hero-loom,
+  .end {
+    --warp: repeating-linear-gradient(90deg, var(--warp-color, var(--line-strong)) 0 1px, transparent 1px 10px);
+  }
+
+  :root,
+  .light {
+    color-scheme: light dark;
+
+    /* The yarns. The same values are in drawCloth.ts, which paints with them. */
+    --madder: #a8152d;
+    --rust: #cf5a1e;
+    --weld: #f2b01e;
+    --leaf: #1f7a55;
+    --sky: #74add0;
+    --indigo: #24408e;
+    --rose: #e77f97;
+    --walnut: #6b4430;
+    --cotton: #f5f1ea;
+
+    /* The same dyes for small flat marks. On the dark surface some have to be lighter to be seen. */
+    --dye-madder: light-dark(#a8152d, #c62659);
+    --dye-rust: light-dark(#cf5a1e, #dc6a2c);
+    --dye-weld: light-dark(#f2b01e, #f5b829);
+    --dye-leaf: light-dark(#1f7a55, #2f9a6c);
+    --dye-sky: light-dark(#74add0, #86c0e2);
+    --dye-indigo: light-dark(#24408e, #5b74dc);
+    --dye-rose: light-dark(#e77f97, #ee9fb2);
+    --dye-walnut: light-dark(#6b4430, #8a6553);
+
+    --ground: light-dark(#f1eff5, #15101c);
+    --surface: light-dark(#ffffff, #1e1728);
+    --sunken: light-dark(#e6e2ec, #100c16);
+    --hover: light-dark(#e9e5ef, #2a2136);
+    --ink: light-dark(#1b1326, #f2eff6);
+    --ink-2: light-dark(#5d5470, #b3a9c1);
+    --ink-3: light-dark(#716883, #9c92a9);
+    --on-ink: light-dark(#ffffff, #15101c);
+    --line: light-dark(#d8d2e0, #352c42);
+    --line-strong: light-dark(#a094b0, #6a5d7d);
+    --selection: light-dark(#ffefbf, #3d3214);
+    --accent: light-dark(#24408e, #a9bcff);
+    --late: light-dark(#a8152d, #ff93a0);
+    --ok: light-dark(#1a6b4a, #7fd3ab);
+    --shadow: light-dark(rgb(27 19 38 / 16%), rgb(0 0 0 / 55%));
+
+    --text: Rubik, system-ui, sans-serif;
+    --display: Handjet, Rubik, system-ui, sans-serif;
+    --code: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+    --radius: 3px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* A part that stays light in dark mode, because of what is behind it. */
+  .light,
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    scrollbar-color: var(--line-strong) transparent;
+    accent-color: var(--accent);
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 1rem/1.5 var(--text);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    background: var(--weld);
+    color: #1b1326;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--code);
+    font-size: 0.875em;
+  }
+
+  .display {
+    font-family: var(--display);
+    font-variation-settings: "ELSH" 2, "ELGR" 1;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Arrows point the way the text runs. */
+  [dir="rtl"] .flip {
+    scale: -1 1;
+  }
+
+  .cloth {
+    inline-size: 100%;
+  }
+
+  .swatch {
+    display: block;
+    flex: none;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
